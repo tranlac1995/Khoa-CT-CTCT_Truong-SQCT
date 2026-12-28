@@ -81,7 +81,8 @@ function login(){
   if(user === ADMIN_USERNAME && pass === ADMIN_PASSWORD){
 
     // Lưu tên quản trị để hiển thị ở trang index.html
-    localStorage.setItem("tenQuanTri", "Khoa CTĐ CTCT");
+    localStorage.removeItem("tenQuanTri");
+sessionStorage.setItem("tenQuanTri_KhoaCTCT", "Khoa CTĐ CTCT");
 
    // Tự động chuyển vào trang chính
 window.location.replace("index.html");

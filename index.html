@@ -8,7 +8,11 @@
 <link rel="apple-touch-icon" href="./icon-192.png">
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
-<meta name="apple-mobile-web-app-title" content="Quản lý tư tưởng"><title>Hệ thống quản lý tình hình tư tưởng quân nhân</title>
+<meta name="apple-mobile-web-app-title" content="Quản lý tư tưởng"><title>Hệ thống quản lý tình hình tư tưởng quân nhân</title><script>
+if (!sessionStorage.getItem("tenQuanTri_KhoaCTCT")) {
+    window.location.replace("quantri.html");
+}
+</script>
 <style>
 :root{
   --green-950:#032f26;--green-900:#064536;--green-800:#086348;--green-700:#087b50;
@@ -1465,6 +1469,27 @@ body {
     flex-direction: row !important;
     flex-wrap: wrap !important;
   }
+}/* KHẮC PHỤC BANNER BỊ CẮT TRÊN ĐIỆN THOẠI */
+@media (max-width: 768px) {
+  .top-banner {
+    width: 100% !important;
+    height: auto !important;
+    min-height: 0 !important;
+    max-height: none !important;
+    padding: 0 !important;
+    margin: 0 !important;
+    overflow: hidden !important;
+  }
+
+  .top-banner img {
+    display: block !important;
+    width: 100% !important;
+    height: auto !important;
+    min-height: 0 !important;
+    max-height: none !important;
+    object-fit: contain !important;
+    object-position: center !important;
+  }
 }</style>
 </head>
 <body>
@@ -1484,9 +1509,12 @@ body {
     ⬇ CÀI ĐẶT ỨNG DỤNG
   </button>
 
-  <span>👤 <strong id="topUserName">admin</strong>　⌄</span>
+  <span>👤 <strong id="topUserName">Khoa CTĐ CTCT</strong>　⌄</span>
   <span>▦ <span id="today"></span></span>
-  <span>🔒 Đăng xuất</span>
+  <span style="cursor:pointer"
+onclick="sessionStorage.removeItem('tenQuanTri_KhoaCTCT');window.location.replace('quantri.html');">
+🔒 Đăng xuất
+</span>
 
 </div></header>
 
@@ -1884,15 +1912,13 @@ apiCall('kiemTraKetNoi').then(r=>{if(!r.success)notify(r.message||'Không kết 
 </script>
 <script>
 (function(){
-  const ten = localStorage.getItem('tenQuanTri');
+  const ten = sessionStorage.getItem('tenQuanTri_KhoaCTCT');
   if(ten){
     const el = document.getElementById('topUserName');
     if(el) el.textContent = ten;
   }
 })();
-</script>
-
-<script>
+</script><script>
 if ('serviceWorker' in navigator) {
   window.addEventListener('load', () => {
     navigator.serviceWorker.register('./sw.js')
